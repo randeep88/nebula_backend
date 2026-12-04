@@ -2,7 +2,7 @@ const express = require("express");
 
 const internalAuth = require("../middlewares/internalAuth.js");
 const { refreshOne, refreshAll } = require("../controllers/homeFeedRefresh.controller.js");
-const { getRefreshStatus, getTrending } = require("../controllers/homeFeed.controller.js");
+const { getRefreshStatus, getTrending, getFeed } = require("../controllers/homeFeed.controller.js");
 
 const router = express.Router();
 
