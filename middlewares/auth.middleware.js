@@ -7,7 +7,7 @@ const authMiddleware = async (req, res, next) => {
     return res.status(401).json({ msg: "No token, authorization denied" });
 
   try {
-    const decodedUser = jwt.verify(token, "mysecret");
+    const decodedUser = jwt.verify(token, process.env.JWT_SECRET);
     req.user = decodedUser;
     next();
   } catch (err) {
