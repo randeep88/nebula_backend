@@ -39,6 +39,12 @@ const HomeFeedCacheSchema = new mongoose.Schema(
       type: String,
       default: "api.sh",
     },
+
+    songs: {
+      type: [mongoose.Schema.Types.Mixed],
+      default: [],
+    },
+
   },
   {
     timestamps: true,

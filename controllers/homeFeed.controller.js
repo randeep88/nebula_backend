@@ -14,11 +14,11 @@ const getFeed = async (req, res) => {
         message: "Feed is not available yet",
       });
     }
-
     return res.json({
       success: true,
       key: feed.key,
       items: feed.items,
+      songs: feed.songs ?? [],
       itemCount: feed.itemCount,
       lastFetchedAt: feed.lastFetchedAt,
       nextRefreshAt: feed.nextRefreshAt,
@@ -35,7 +35,7 @@ const getFeed = async (req, res) => {
 
 const getTrending = async (req, res) => {
   const language = (
-    req.query.language || "hindi"
+    req.query.language || "punjabi"
   ).toLowerCase();
 
   if (!LANGUAGES.includes(language)) {

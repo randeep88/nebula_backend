@@ -40,12 +40,11 @@ if (cluster.isPrimary) {
   app.use(express.json());
   app.use(express.urlencoded({ extended: true }));
 
-  const allowedOrigins = [
-    "https://nebula-frontend-one.vercel.app",
-    "https://nebula-music.netlify.app",
-    // "http://localhost:5173",
-    // "http://localhost:8081",
-  ];
+  // const allowedOrigins = [
+  //   "https://nebula-frontend-one.vercel.app",
+  //   "https://nebula-music.netlify.app",
+  // ];
+  const allowedOrigins = ["*"];
 
   app.use(
     cors({
