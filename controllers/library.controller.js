@@ -5,7 +5,7 @@ const LastPlayed = require("../models/lastplayed.model.js");
 const Playlist = require("../models/playlist.model.js");
 const { ObjectId } = require("mongodb");
 
-const fixedId = new ObjectId("64f1a2b3c4d5e6f7890abcde");
+
 
 //Song
 const updateLastPlayedSong = async (req, res) => {
@@ -13,12 +13,13 @@ const updateLastPlayedSong = async (req, res) => {
     const { songId } = req.body;
     const userId = req.user.userId;
 
-    const song = await LastPlayed.replaceOne(
-      { _id: fixedId, user: userId },
-      { songId, user: userId },
-      { upsert: true },
+    const result = await LastPlayed.findOneAndUpdate(
+      { user: userId },
+      { $set: { songId, user: userId } },
+      { upsert: true, new: true, setDefaultsOnInsert: true },
     );
-    res.status(200).json(song);
+
+    res.status(200).json(result);
   } catch (error) {
     console.error("Error updating last played song:", error);
     return res.status(500).json({
@@ -32,8 +33,8 @@ const getLastPlayedSong = async (req, res) => {
   try {
     const userId = req.user.userId;
 
-    const song = await LastPlayed.findOne({ _id: fixedId, user: userId });
-    res.status(200).json(song);
+    const lastPlayed = await LastPlayed.findOne({ user: userId }).lean();
+    res.status(200).json(lastPlayed ?? null);
   } catch (error) {
     console.error("Error getting last played song:", error);
     return res.status(500).json({
@@ -42,6 +43,7 @@ const getLastPlayedSong = async (req, res) => {
     });
   }
 };
+
 
 //Song
 const addSong = async (req, res) => {
