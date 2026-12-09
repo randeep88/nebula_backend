@@ -76,6 +76,7 @@ if (cluster.isPrimary) {
   app.use("/auth", require("./routes/auth.route.js"));
   app.use("/library", require("./routes/library.route.js"));
   app.use("/playlist", require("./routes/myplaylist.route.js"));
+  app.use("/app", require("./routes/appVersion.route.js"));
 
   // DOMINANT COLOR
   app.get("/dominant-color", async (req, res) => {
